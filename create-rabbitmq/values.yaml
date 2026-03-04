@@ -1,0 +1,38 @@
+nodeSelector:
+  cosmotech.com/tier: services
+tolerations:
+  - key: vendor
+    operator: Equal
+    value: cosmotech
+    effect: NoSchedule
+auth:
+  # existingPasswordSecret and existingSecretPasswordKey are not really used in our case
+  # The load_definition config is used to override the users definition and takes precedence during deployment
+  # But, weirdly, the chart still creates an (unused) password entry if no existingPasswordSecret is set
+  # Pointing them to our existing secret prevents the creation of this unused password entry that could confuse users
+  # exploring the k8s secrets
+  existingPasswordSecret: ${INSTANCE_NAME}-secret
+  existingSecretPasswordKey: admin-password
+extraPlugins: "rabbitmq_amqp1_0 rabbitmq_prometheus"
+loadDefinition:
+  enabled: true
+  existingSecret: ${INSTANCE_NAME}-load-definition
+extraConfiguration: |
+  load_definitions = /app/load_definition.json
+persistence:
+  enabled: true
+  size: ${PERSISTENCE_SIZE}
+resources:
+  requests:
+    cpu: 2
+    memory: 512Mi
+  limits:
+    cpu: 3
+    memory: 1024Mi
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    namespace: ${MONITORING_NAMESPACE}
+    interval: 30s
+    scrapeTimeout: 10s

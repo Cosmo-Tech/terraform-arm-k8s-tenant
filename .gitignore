@@ -1,0 +1,11 @@
+.terraform.lock.hcl
+modules.json
+.terraform/
+.terraform.*
+terraform.*
+tfplan*
+config*
+out_*
+!terraform.auto.tfvars
+!terraform.tfvars
+
