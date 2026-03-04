@@ -22,7 +22,7 @@ locals {
       containerScope = merge(
         try(var.api_identity_provider.containerScope, {}),
         {
-          "https://${var.api_dns_name}/${var.kubernetes_tenant_namespace}/.default" = "${var.kubernetes_tenant_namespace} scopes"
+          "[https://${var.api_dns_name}/${var.kubernetes_tenant_namespace}/.default]" = "${var.kubernetes_tenant_namespace} scopes"
         }
       )
       defaultScopes = merge(

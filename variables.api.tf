@@ -10,10 +10,6 @@ variable "api_helm_repository" {
 variable "api_helm_release_name" {
   type = string
 }
-variable "api_chart_package_version" {
-  type    = string
-  default     = "3.3.6"
-}
 variable "api_is_multitenant" {
   type = bool
 }

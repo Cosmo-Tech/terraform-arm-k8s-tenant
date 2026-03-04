@@ -4,9 +4,9 @@ locals {
     "REDIS_PASSWORD"                   = local.local_redis_admin_password
     "VERSION_REDIS_COSMOTECH"          = var.redis_cosmotech_version
     "REDIS_DISK_SIZE"                  = var.redis_persistence_size
-    "REDIS_MASTER_EXISTING_PVC_NAME"   = var.redis_master_existing_pvc_name
+    "REDIS_MASTER_EXISTING_PVC_NAME"   = "pvc-disk-redis-master-${var.namespace}"
     "REDIS_MASTER_STORAGE_CLASS_NAME"  = var.redis_pvc_storage_class_name
-    "REDIS_REPLICA_EXISTING_PVC_NAME"  = var.redis_replica_existing_pvc_name
+    "REDIS_REPLICA_EXISTING_PVC_NAME"  = "pvc-disk-redis-replica-${var.namespace}"
     "REDIS_REPLICA_STORAGE_CLASS_NAME" = var.redis_pvc_storage_class_name
     "REDIS_RESOURCES"                  = jsonencode(var.redis_resources)
   }

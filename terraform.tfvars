@@ -1,6 +1,6 @@
 # azure
-subscription_id       = "a24b131f-bd0b-42e8-872a-bded9b91ab74"
-tenant_id             = "e413b834-8be8-4822-a370-be619545cb49"
+subscription_id       = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+tenant_id             = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
 # api
 api_version                   = "3.3.6"
@@ -10,4 +10,4 @@ tf_resource_group_name  = "cosmotechstates"
 tf_storage_account_name = "cosmotechstates"
 tf_container_name       = "cosmotechstates"
 
-tf_blob_name_tenant_infra = "devops-mtor-arm-e2e-azure-tenant-0001"
+tf_blob_name_tenant_infra = "devops-test-azure-tenant-0001"

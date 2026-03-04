@@ -16,6 +16,6 @@ done
 
 
 # Deploy
-./_run-init.sh  devops-mtor-arm-e2e-k8s-azure-0002
+./_run-init.sh  devops-test-k8s-azure-0001
 ./_run-plan.sh  terraform.tfvars
-./_run-apply.sh
+# ./_run-apply.sh 

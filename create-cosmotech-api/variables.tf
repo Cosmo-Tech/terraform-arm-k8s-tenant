@@ -104,7 +104,6 @@ variable "helm_release_name" {
 
 variable "chart_package_version" {
   type = string
-  default = "3.3.6"
 }
 
 variable "argo_service_account" {

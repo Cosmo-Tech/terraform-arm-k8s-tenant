@@ -24,7 +24,7 @@ module "create-cosmotech-api" {
   eventbus_uri                  = var.api_eventbus_uri
   storage_account_key           = var.api_storage_account_key
   storage_account_name          = var.api_storage_account_name
-  chart_package_version         = var.api_chart_package_version
+  chart_package_version         = var.api_version
   cosmotech_api_version         = var.api_version
   cosmotech_api_version_path    = var.api_version_path
   cosmotech_api_ingress_enabled = var.api_ingress_enabled

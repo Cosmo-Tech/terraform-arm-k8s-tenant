@@ -5,7 +5,7 @@ locals {
     "POSTGRESQL_SECRET_NAME"        = var.postgresql_secret_name
     "POSTGRESQL_PASSWORD"           = data.kubernetes_secret.postgres_config.data.postgres-password
     "PERSISTENCE_SIZE"              = var.persistence_size
-    "POSTGRESQL_EXISTING_PVC_NAME"  = var.postgresql_existing_pvc_name
+    "POSTGRESQL_EXISTING_PVC_NAME"  = "pvc-disk-postgres-${var.namespace}"
     "POSTGRESQL_STORAGE_CLASS_NAME" = var.postgresql_pvc_storage_class_name
   }
 }

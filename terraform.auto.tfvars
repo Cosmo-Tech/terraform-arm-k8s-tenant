@@ -36,7 +36,6 @@ custom_tls_certificate_key         = ""
 # Cosmotech API
 api_deploy                = true
 api_version               = "3.3.6"
-api_chart_package_version = "3.3.6"
 api_version_path          = "v3"
 api_helm_chart            = "cosmotech-api-chart"
 api_helm_repository       = "oci://ghcr.io/cosmo-tech"
@@ -44,12 +43,10 @@ api_helm_release_name     = "cosmotech-api"
 api_is_multitenant        = true
 api_replicas              = 1
 api_ingress_enabled       = true
-# NOTE: tfvars cannot reference other variables. This value is computed in `main.tf` locals.
 api_identifier_uri        = ""
 api_max_file_size         = "100MB"
 api_max_request_size      = "100MB"
 api_graph_enabled         = true
-adx_cluster_uri           = ""
 api_acr_login_server_url  = ""
 api_acr_login_password    = ""
 api_acr_login_server      = ""
@@ -64,11 +61,9 @@ api_identity_provider = {
   tokenUrl         = "https://login.microsoftonline.com/e413b834-8be8-4822-a370-be619545cb49/oauth2/v2.0/token"
   containerScope = {
     # NOTE: computed in `main.tf` locals (tfvars can't interpolate).
-    "" = ""
   }
   defaultScopes = {
     # NOTE: computed in `main.tf` locals (tfvars can't interpolate).
-    "" = ""
   }
   serverBaseUrl = ""
   tls = {

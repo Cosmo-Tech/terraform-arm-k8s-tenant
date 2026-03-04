@@ -112,10 +112,8 @@ resource "helm_release" "cosmotech-api" {
   name       = local.local_instance_name
   repository = var.helm_repository
   chart      = var.helm_chart
-  version    = "3.3.6"
+  version    = var.chart_package_version
   namespace  = var.kubernetes_tenant_namespace
-  force_update = true
-  reset_values = true
   timeout      = 300
 
   values = [
