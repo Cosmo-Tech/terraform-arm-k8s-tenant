@@ -161,12 +161,12 @@ first_tenant_in_cluster         = true
 redis_pvc_storage_class_name    = ""
 redis_resources = {
   limits = {
-    cpu    = "2000m"
-    memory = "16Gi"
+    cpu    = "1000m"
+    memory = "7Gi"
   }
   requests = {
-    cpu    = "1000m"
-    memory = "8Gi"
+    cpu    = "500m"
+    memory = "4Gi"
   }
 }
 
